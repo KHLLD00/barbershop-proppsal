@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0f1a1e;
+  --ink-2: #172429;
+  --lather: #edf2f1;
+  --blue: #6fcfd6;
+  --steel: #8b979b;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-lather: var(--lather);
+  --color-blue: var(--blue);
+  --color-steel: var(--steel);
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+@utility display {
+  font-weight: 800;
+  font-stretch: 66%;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+}
+
+@keyframes band-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.band {
+  animation: band-in 500ms ease-out both;
+}
+
+body {
+  background: var(--ink);
+  color: var(--lather);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
